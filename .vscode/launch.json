@@ -17,7 +17,7 @@
         "FHIR_SERVER_R2": "https://r2.smarthealthit.org",
         "FHIR_SERVER_R3": "https://r3.smarthealthit.org",
         "FHIR_SERVER_R4": "https://r4.smarthealthit.org",
-        "FHIR_SERVER_R5": "https://r5.smarthealthit.org"
+        "FHIR_SERVER_R5": "https://hapi.fhir.org/baseR5"
       }
     }
   ]

@@ -39,7 +39,7 @@ export default {
     /**
      * The base URL of the R5 FHIR server (if any)
      */
-    fhirServerR5: env.FHIR_SERVER_R5 ?? "https://r5.smarthealthit.org",
+    fhirServerR5: env.FHIR_SERVER_R5 ?? "https://hapi.fhir.org/baseR5",
 
     /**
      * Default access token lifetime in minutes
