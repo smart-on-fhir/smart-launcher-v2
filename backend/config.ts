@@ -25,17 +25,22 @@ export default {
      * The base URL of the R2 FHIR server (if any)
      */
     fhirServerR2: env.FHIR_SERVER_R2 ?? "https://r2.smarthealthit.org",
-    
+
     /**
      * The base URL of the R3 FHIR server (if any)
      */
     fhirServerR3: env.FHIR_SERVER_R3 ?? "https://r3.smarthealthit.org",
-    
+
     /**
      * The base URL of the R4 FHIR server (if any)
      */
     fhirServerR4: env.FHIR_SERVER_R4 ?? "https://r4.smarthealthit.org",
-    
+
+    /**
+     * The base URL of the R5 FHIR server (if any)
+     */
+    fhirServerR5: env.FHIR_SERVER_R5 ?? "https://r5.smarthealthit.org",
+
     /**
      * Default access token lifetime in minutes
      */
@@ -44,8 +49,8 @@ export default {
     /**
      * Default refresh token lifetime in minutes
      */
-    refreshTokenLifeTime : env.REFRESH_TOKEN_LIFETIME || 60 * 24 * 365,
-    
+    refreshTokenLifeTime: env.REFRESH_TOKEN_LIFETIME || 60 * 24 * 365,
+
     /**
      * Accept JWKs using the following algorithms
      */

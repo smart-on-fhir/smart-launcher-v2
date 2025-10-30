@@ -2,15 +2,16 @@ import { Request } from "express-serve-static-core"
 
 declare global {
     var ENV: {
-        NODE_ENV           : string
-        PICKER_ORIGIN      : string
+        NODE_ENV: string
+        PICKER_ORIGIN: string
         GOOGLE_ANALYTICS_ID: string
-        FHIR_SERVER_R2     : string
-        FHIR_SERVER_R3     : string
-        FHIR_SERVER_R4     : string
-        ACCESS_TOKEN       : string
-        VERSION            : string
-        COMMIT             : string
+        FHIR_SERVER_R2: string
+        FHIR_SERVER_R3: string
+        FHIR_SERVER_R4: string
+        FHIR_SERVER_R5: string
+        ACCESS_TOKEN: string
+        VERSION: string
+        COMMIT: string
     }
 }
 
@@ -21,7 +22,7 @@ declare namespace SMART {
      */
     type LaunchType = "provider-ehr" | "patient-portal" | "provider-standalone" | "patient-standalone" | "backend-service"; //| "cds-hooks";
 
-    type SimulatedError = 
+    type SimulatedError =
 
         // authorize request ---------------------------------------------------
         "auth_invalid_client_id" |
@@ -35,7 +36,7 @@ declare namespace SMART {
         "token_expired_registration_token" |
         "token_invalid_scope" |
         "token_invalid_jti" |
-        
+
         // FHIR requests -------------------------------------------------------
         "request_invalid_token" |
         "request_expired_token";
@@ -84,7 +85,7 @@ declare namespace SMART {
         code_challenge_method?: "S256"
         code_challenge?: string
         // jwks_url?: string
-        
+
         // These can be set by dialogs
         patient?: string
         provider?: string
@@ -101,7 +102,7 @@ declare namespace SMART {
     //     ReqQuery = ParsedQs,
     //     Locals extends Record<string, any> = Record<string, any>
     // > extends http.IncomingMessage, Express.Request
-    
+
 
     interface AuthorizeGetRequest extends Request {
         method: "GET"
@@ -122,7 +123,7 @@ declare namespace SMART {
      * backend endpoints expect
      */
     namespace Request {
-    
+
         /**
          * An HTTP POST transaction is made to the EHR authorization server’s
          * token URL, with content-type application/x-www-form-urlencoded. The
@@ -138,7 +139,7 @@ declare namespace SMART {
              * The refresh token from a prior authorization response
              */
             refresh_token: string
-            
+
             /**
              * The scopes of access requested. If present, this value must be a
              * strict sub-set of the scopes granted in the original launch (no
@@ -203,7 +204,7 @@ declare namespace SMART {
          * The shape of the response of the token endpoint.
          */
         interface TokenResponse {
-            
+
             token_type: "Bearer"
 
             access_token: string
@@ -278,7 +279,7 @@ declare namespace SMART {
          * scopes, they will be scoped to Patient 123.
          */
         patient?: string
-        
+
         /**
          * String value with an encounter id, indicating that the app was
          * launched in the context of FHIR Encounter 123.
@@ -349,7 +350,7 @@ declare namespace SMART {
      * The shape of the response of the token endpoint.
      */
     interface TokenResponse {
-        
+
         token_type: "Bearer"
 
         access_token: string
@@ -379,7 +380,7 @@ declare namespace SMART {
      * The shape of the response of the token endpoint.
      */
     interface AccessTokenResponse extends TokenResponse, LaunchContext {
-        
+
         /**
          * Authenticated user identity and user details, if requested
          */
@@ -390,14 +391,14 @@ declare namespace SMART {
      * This is similar to the access token response but it does not include
      * launch context and id_token
      */
-    interface RefreshTokenResponse extends TokenResponse {}
+    interface RefreshTokenResponse extends TokenResponse { }
 
     /**
      * In our case the client_id is also a token. It contains details about the
      * registered client and allows us to be stateless
      */
     interface ClientToken {
-        
+
         /**
          * In case the app wants to simulate certain errors
          */
@@ -443,7 +444,7 @@ declare namespace SMART {
          * The code_challenge used by the app
          */
         code_challenge?: string
-        
+
         /**
          * Service Discovery URL
          */
@@ -468,7 +469,7 @@ declare namespace SMART {
         client_secret?: string
 
         nonce?: string
-        
+
         redirect_uri: string
 
         /**
@@ -520,7 +521,7 @@ declare namespace SMART {
          * authentication scheme as specified in Section 2.3.1 of OAuth 2.0.
          */
         token_endpoint_auth_method?: "none" | "client_secret_post" | "client_secret_basic" | string
-      
+
     }
 
 }

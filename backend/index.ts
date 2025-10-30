@@ -1,16 +1,16 @@
-import Path            from "path"
-import FS              from "fs"
-import express         from "express"
-import cors            from "cors"
-import jose            from "node-jose"
-import jwt             from "jsonwebtoken"
+import Path from "path"
+import FS from "fs"
+import express from "express"
+import cors from "cors"
+import jose from "node-jose"
+import jwt from "jsonwebtoken"
 import { AddressInfo } from "net"
-import config          from "./config"
-import fhirServer      from "./routes/fhir"
-import authServer      from "./routes/auth"
-import launcher        from "./routes/launcher"
-import launcherRemote  from "./routes/launcherRemote"
-import pkg             from "../package.json"
+import config from "./config"
+import fhirServer from "./routes/fhir"
+import authServer from "./routes/auth"
+import launcher from "./routes/launcher"
+import launcherRemote from "./routes/launcherRemote"
+import pkg from "../package.json"
 import { globalErrorHandler, ipBlackList } from "./middlewares"
 
 
@@ -26,17 +26,17 @@ app.use(express.static(Path.join(__dirname, '../build/')));
 
 app.get("/smart-style.json", (_, res) => {
     res.json({
-        color_background    : "#edeae3",
-        color_error         : "#9e2d2d",
-        color_highlight     : "#69b5ce",
+        color_background: "#edeae3",
+        color_error: "#9e2d2d",
+        color_highlight: "#69b5ce",
         color_modal_backdrop: "",
-        color_success       : "#498e49",
-        color_text          : "#303030",
-        dim_border_radius   : "6px",
-        dim_font_size       : "13px",
-        dim_spacing_size    : "20px",
-        font_family_body    : "Georgia, Times, 'Times New Roman', serif",
-        font_family_heading : "'HelveticaNeue-Light', Helvetica, Arial, 'Lucida Grande', sans-serif;"
+        color_success: "#498e49",
+        color_text: "#303030",
+        dim_border_radius: "6px",
+        dim_font_size: "13px",
+        dim_spacing_size: "20px",
+        font_family_body: "Georgia, Times, 'Times New Roman', serif",
+        font_family_heading: "'HelveticaNeue-Light', Helvetica, Arial, 'Lucida Grande', sans-serif;"
     })
 })
 
@@ -78,15 +78,16 @@ app.get("/public_key", (_, res) => {
 // Provide some env variables to the frontend
 app.use("/env.js", (_, res) => {
     const out = {
-        NODE_ENV           : process.env.NODE_ENV      || "production",
-        PICKER_ORIGIN      : process.env.PICKER_ORIGIN || "https://patient-browser.smarthealthit.org",
+        NODE_ENV: process.env.NODE_ENV || "production",
+        PICKER_ORIGIN: process.env.PICKER_ORIGIN || "https://patient-browser.smarthealthit.org",
         GOOGLE_ANALYTICS_ID: process.env.GOOGLE_ANALYTICS_ID,
-        FHIR_SERVER_R2     : config.fhirServerR2,
-        FHIR_SERVER_R3     : config.fhirServerR3,
-        FHIR_SERVER_R4     : config.fhirServerR4,
-        ACCESS_TOKEN       : jwt.sign({ client_id: "launcherUI" }, config.jwtSecret, { expiresIn: "10 years" }),
-        VERSION            : pkg.version,
-        COMMIT             : process.env.SOURCE_VERSION
+        FHIR_SERVER_R2: config.fhirServerR2,
+        FHIR_SERVER_R3: config.fhirServerR3,
+        FHIR_SERVER_R4: config.fhirServerR4,
+        FHIR_SERVER_R5: config.fhirServerR5,
+        ACCESS_TOKEN: jwt.sign({ client_id: "launcherUI" }, config.jwtSecret, { expiresIn: "10 years" }),
+        VERSION: pkg.version,
+        COMMIT: process.env.SOURCE_VERSION
     };
 
     res.type("application/javascript").send(`var ENV = ${JSON.stringify(out, null, 4)};`);
@@ -115,7 +116,7 @@ if (require.main?.filename === __filename) {
                 throw err
             }
             require("https").createServer({
-                key : keys.serviceKey,
+                key: keys.serviceKey,
                 cert: keys.certificate
             }, app).listen(process.env.SSL_PORT, config.host, () => {
                 const address = server.address() as AddressInfo
