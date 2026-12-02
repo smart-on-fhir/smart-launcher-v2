@@ -15,7 +15,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [ 16.x, 23.x ]
+        node-version: [ 22.x, 26.x ]
 
     steps:
       

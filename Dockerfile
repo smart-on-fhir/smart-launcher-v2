@@ -1,5 +1,5 @@
 # Stage 1: Build the application
-FROM node:23 AS build
+FROM node:26 AS build
 
 # Set the working directory
 WORKDIR /app
@@ -17,7 +17,7 @@ COPY . .
 RUN npm run build
 
 # Stage 2: Create the runtime environment
-FROM node:18-alpine AS runtime
+FROM node:26-alpine AS runtime
 
 # Set the working directory
 WORKDIR /app
