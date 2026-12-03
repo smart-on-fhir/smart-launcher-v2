@@ -654,7 +654,9 @@ export default class AuthorizeHandler {
 
     private async getFirstEncounterId(): Promise<string | undefined> {
         const fhirServer = getFhirServerBaseUrl(this.request as any);
-        const url = new URL(`/Encounter/?_count=1&_sort:desc=date`, fhirServer)
+        // Append to the base URL: a path starting with "/" would drop any path
+        // the FHIR server has, such as the "/fhir" in "http://example.org/fhir"
+        const url = new URL(fhirServer.replace(/\/+$/, "") + "/Encounter?_count=1&_sort:desc=date")
         url.searchParams.set("patient", this.launchOptions.patient.get(0)!)
         const res = await fetch(url)
         const txt = await res.text()
