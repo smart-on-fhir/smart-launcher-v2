@@ -1,5 +1,6 @@
 import { expect }                  from "chai"
 import { LAUNCHER, FHIR_VERSIONS } from "../TestContext"
+import config                      from "../../backend/config"
 import {
     expectOauthError,
     launch,
@@ -881,6 +882,38 @@ FHIR_VERSIONS.forEach(([fhirVersion]) => {
                         const redirectUrl = new URL(res.headers.get("location") || "")
                         const code = parseResponseCode(redirectUrl.searchParams.get("code") || "")
                         expect(code.context.encounter).to.equal("e1")
+                    });
+
+                    it (`can auto-select the first encounter on a FHIR server with a base path`, async () => {
+                        const server = FHIR_VERSIONS.find(arr => arr[0] === fhirVersion)![1];
+                        const key = `fhirServer${fhirVersion.toUpperCase()}` as "fhirServerR2" | "fhirServerR3" | "fhirServerR4"
+                        const original = config[key]
+                        config[key] = server.baseUrl + "/fhir/"
+                        server.mock("/fhir/Encounter", {
+                            body: { entry: [{ resource: { id: "e1" } }] }
+                        })
+                        try {
+                            const res = await launch({
+                                launchParams  : {
+                                    launch_type: "patient-portal",
+                                    patient: "p1",
+                                    skip_login: true,
+                                    skip_auth: true,
+                                    encounter: "AUTO"
+                                },
+                                scope         : "launch/patient launch/encounter",
+                                redirect_uri  : "http://localhost",
+                                response_type : "code",
+                                requestOptions: { method },
+                                fhirVersion
+                            })
+                            expect(res.status).to.equal(302)
+                            const redirectUrl = new URL(res.headers.get("location") || "")
+                            const code = parseResponseCode(redirectUrl.searchParams.get("code") || "")
+                            expect(code.context.encounter).to.equal("e1")
+                        } finally {
+                            config[key] = original
+                        }
                     });
 
                     it (`throws if auto-selecting the first encounter fails`, async () => {
